@@ -1,0 +1,15 @@
+# Small, hand-calculable limits for RateLimitIntegrationTest (profile "test").
+rate-limiter:
+  api-keys:
+    std-key:   { org-id: org-std,   tier: STANDARD }
+    std-key-2: { org-id: org-std-2, tier: STANDARD }
+    prem-key:  { org-id: org-prem,  tier: PREMIUM }
+  tiers:
+    STANDARD:
+      org:   { capacity: 5, refill-per-second: 1 }
+      read:  { capacity: 4, refill-per-second: 2 }
+      write: { capacity: 2, refill-per-second: 0.5 }
+    PREMIUM:
+      org:   { capacity: 10, refill-per-second: 5 }
+      read:  { capacity: 8,  refill-per-second: 4 }
+      write: { capacity: 4,  refill-per-second: 1 }

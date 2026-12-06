@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: RateLimiter
+
+rate-limiter:
+  # How often idle (fully refilled) buckets are evicted from memory.
+  cleanup-interval: PT1M
+  # Number of lock stripes. All buckets of one organization share a stripe.
+  lock-stripes: 64
+
+  # API key -> organization + tier. POC only: real keys belong in a secret store.
+  api-keys:
+    acme-key-123:
+      org-id: acme
+      tier: PREMIUM
+    globex-key-456:
+      org-id: globex
+      tier: STANDARD
+
+  # capacity = max burst, refill-per-second = sustained rate.
+  # "read" applies to GET/HEAD/OPTIONS, "write" to POST/PUT/PATCH/DELETE.
+  tiers:
+    STANDARD:
+      org:   { capacity: 20, refill-per-second: 2 }
+      read:  { capacity: 10, refill-per-second: 1 }
+      write: { capacity: 3,  refill-per-second: 0.2 }
+    PREMIUM:
+      org:   { capacity: 100, refill-per-second: 10 }
+      read:  { capacity: 50,  refill-per-second: 5 }
+      write: { capacity: 15,  refill-per-second: 1 }
